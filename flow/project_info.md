@@ -1,0 +1,6 @@
+- id: db-mcp-server
+- summary: Db Mcp Server project
+- tech_stack: TBD
+- prev_task: TBD
+- next_task: TBD
+- role: orchestrator

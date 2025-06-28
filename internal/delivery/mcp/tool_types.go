@@ -510,15 +510,15 @@ func (t *ListDatabasesTool) HandleRequest(ctx context.Context, request server.To
 
 	// Format as text for display
 	output := "Available databases:\n\n"
-	output += "| # | Database ID | Type | Host | Port | Database Name |\n"
-	output += "|---|------------|------|------|------|--------------|\n"
+	output += "| # | Database ID | Type | Host | Port | Database Name | Description |\n"
+	output += "|---|------------|------|------|------|--------------|-------------|\n"
 
 	for i, dbID := range databases {
 		// Get database info to extract host, port, etc.
 		dbInfo, err := useCase.GetDatabaseInfo(dbID)
 		if err != nil {
 			// If we can't get detailed info, just show the database ID
-			output += fmt.Sprintf("| %d | %s | Unknown | Unknown | Unknown | Unknown |\n", i+1, dbID)
+			output += fmt.Sprintf("| %d | %s | Unknown | Unknown | Unknown | Unknown | Unknown |\n", i+1, dbID)
 			continue
 		}
 
@@ -528,19 +528,25 @@ func (t *ListDatabasesTool) HandleRequest(ctx context.Context, request server.To
 			dbType = "Unknown"
 		}
 
-		// Extract host, port, and name from dbInfo if available
+		// Extract host, port, name, and description from dbInfo if available
 		host := "Unknown"
 		port := "Unknown"
 		name := "Unknown"
+		description := ""
 
 		// Try to extract database name from dbInfo
 		if dbName, ok := dbInfo["database"].(string); ok {
 			name = dbName
 		}
 
+		// Try to extract description from dbInfo
+		if desc, ok := dbInfo["description"].(string); ok {
+			description = desc
+		}
+
 		// For now, we'll use placeholders for host and port
 		// In a real implementation, these would come from the connection config
-		output += fmt.Sprintf("| %d | %s | %s | %s | %s | %s |\n", i+1, dbID, dbType, host, port, name)
+		output += fmt.Sprintf("| %d | %s | %s | %s | %s | %s | %s |\n", i+1, dbID, dbType, host, port, name, description)
 	}
 
 	if len(databases) == 0 {

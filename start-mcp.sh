@@ -9,7 +9,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 cd "$SCRIPT_DIR"
 
 # Database config
-CONFIG_FILE="config.json"
+CONFIG_FILE="/home/bhd/Documents/Projects/bhd/db-mcp-server/config.json"
 
 # Create logs directory if it doesn't exist
 mkdir -p logs
@@ -26,7 +26,7 @@ echo "Logs will be written to: $LOG_FILE" >&2
 
 # Run the server in cursor mode with stdio transport
 echo "Starting server..." >&2
-exec ./server \
+exec ./bin/server-linux \
   -t stdio \
   -c "$CONFIG_FILE" \
   2> >(tee -a "$LOG_FILE" >&2) 
